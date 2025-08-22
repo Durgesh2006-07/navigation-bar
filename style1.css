@@ -1,0 +1,117 @@
+/* ---------- Base / Theme ---------- */
+:root{
+  --bg:#0c2a87;
+  --surface:#ffffff;
+  --ink:#1f2a44;
+  --muted:#6b7280;
+  --primary:#0f2bdc;
+  --radius:16px;
+  --shadow:0 6px 20px rgba(0,0,0,.08);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  display:grid;
+  place-items:start center;
+  padding:56px 16px;
+}
+
+/* ---------- Navbar layout ---------- */
+.site-header{width:min(1100px,100%)}
+
+.nav{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background:var(--surface);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:14px 20px;
+}
+
+/* Brand */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:700;
+  letter-spacing:.2px;
+}
+.logo{
+  display:grid;place-items:center;
+  width:28px;height:28px;border-radius:999px;
+  background:#eef2ff;color:#0b4af7;font-size:16px;
+}
+.brand-text{font-size:18px}
+
+/* Links */
+.nav-links{
+  display:flex;
+  gap:32px;
+  list-style:none;
+  margin:0;
+  padding:0;
+  flex:1;               
+  align-items:center;
+}
+.nav-links a{
+  text-decoration:none;
+  color:var(--muted);
+  font-weight:500;
+}
+.nav-links a:hover{color:var(--ink)}
+.more-on-tablet{display:none}
+.hide-on-tablet{display:block}
+
+/* Auth buttons */
+.btn{
+  display:inline-block;
+  padding:10px 16px;
+  border-radius:14px;
+  text-decoration:none;
+  font-weight:600;
+  border:1.5px solid transparent;
+}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.outline{border-color:#c9d2ff;color:var(--ink);background:transparent}
+.btn.outline:hover{border-color:#94a3ff}
+.auth{display:flex; gap:10px}
+
+/* Hamburger (hidden by default) */
+.nav-toggle{display:none}
+.hamburger{display:none; cursor:pointer; width:34px; height:28px; position:relative}
+.hamburger span{
+  position:absolute; left:0; right:0; height:2px; background:var(--ink);
+  transform-origin:left center;
+}
+.hamburger span:nth-child(1){top:4px}
+.hamburger span:nth-child(2){top:13px}
+.hamburger span:nth-child(3){bottom:4px}
+
+
+@media (max-width: 1023px){
+  .site-header{width:min(820px,100%)}
+  .nav{padding:12px 18px}
+  .nav-links{gap:24px}
+  /* Hide two links and show the ellipsis like the middle mock */
+  .hide-on-tablet{display:none}
+  .more-on-tablet{display:flex; align-items:center; font-size:22px; color:var(--muted)}
+  /* Keep auth visible */
+}
+
+/* Mobile ≤ 767px */
+@media (max-width: 767px){
+  .site-header{width:min(460px,100%)}
+  .nav{
+    padding:12px 16px;
+    position:relative;
+  }
+}

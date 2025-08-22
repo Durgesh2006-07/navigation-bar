@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Nav Bar</title>
+  <link rel="stylesheet" href="style1.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="#">
+        <span class="logo">💧</span>
+        <span class="brand-text">Waterdrop</span>
+      </a>
+
+      <!-- Mobile toggle (checkbox hack, no JS) -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open Menu" />
+      <label for="nav-toggle" class="hamburger" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <ul class="nav-links">
+        <li><a href="#">About</a></li>
+        <li><a href="#">Projects</a></li>
+        <li class="hide-on-tablet"><a href="#">Insights</a></li>
+        <li class="hide-on-tablet"><a href="#">Locations</a></li>
+        <!-- Ellipsis shows only on tablet width -->
+        <li class="more-on-tablet" aria-hidden="true"><span>…</span></li>
+      </ul>
+
+      <div class="auth">
+        <a class="btn primary" href="#">Sign In</a>
+        <a class="btn outline" href="#">Sign Up</a>
+      </div>
+    </nav>
+  </header>
+</body>
+</html>
